@@ -1,6 +1,14 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
+  "packageRules": [
+    {
+      "description": "Use paired regex managers for composed Rust and Go image tags",
+      "matchManagers": ["dockerfile"],
+      "matchPackageNames": ["rust", "golang"],
+      "enabled": false
+    }
+  ],
   "customDatasources": {
     "debianSnapshotDate": {
       "defaultRegistryUrlTemplate": "https://snapshot.debian.org/mr/timestamp/",
@@ -17,6 +25,30 @@
       "depNameTemplate": "snapshot.debian.org/debian",
       "datasourceTemplate": "custom.debianSnapshotDate",
       "versioningTemplate": "loose"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^Dockerfile$/"],
+      "matchStrings": [
+        "ARG RUST_VERSION=(?<version>[^\\s]+)\\nARG RUST_DIGEST=(?<currentDigest>sha256:[a-f0-9]{64})"
+      ],
+      "currentValueTemplate": "{{{version}}}-slim-bookworm",
+      "depNameTemplate": "rust",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker",
+      "autoReplaceStringTemplate": "ARG RUST_VERSION={{{replace '-slim-bookworm$' '' newValue}}}\\nARG RUST_DIGEST={{{newDigest}}}"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^Dockerfile$/"],
+      "matchStrings": [
+        "ARG GO_VERSION=(?<version>[^\\s]+)\\nARG GO_DIGEST=(?<currentDigest>sha256:[a-f0-9]{64})"
+      ],
+      "currentValueTemplate": "{{{version}}}-bookworm",
+      "depNameTemplate": "golang",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "docker",
+      "autoReplaceStringTemplate": "ARG GO_VERSION={{{replace '-bookworm$' '' newValue}}}\\nARG GO_DIGEST={{{newDigest}}}"
     },
     {
       "customType": "regex",
