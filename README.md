@@ -301,6 +301,15 @@ checks.
 | --- | --- | --- |
 | `pre-commit`, `pre-push` | `shellcheck` | `shellcheck entrypoint/audit-toolchain scripts/check-image-metrics.sh scripts/check-entrypoint-trace.sh` |
 
+The `Command` column is the `shellcheck` invocation itself. In `lefthook.yml`,
+the hook prefixes it with a small loop that unsets every inherited `GIT_*`
+environment variable (`for name in $(env | sed -n 's/^\(GIT_[A-Za-z0-9_]*\)=.*/\1/p'); do unset "$name"; done;`),
+so Git hook variables such as `GIT_DIR` or `GIT_INDEX_FILE` cannot leak into
+nested or sibling repositories. To reproduce the hook from a shell where
+`GIT_*` variables may be set (for example inside another Git hook), run the
+same prefix before the command; from an ordinary terminal the command in the
+table is sufficient.
+
 `shellcheck` performs static analysis on the shell scripts in this repository
 (`entrypoint/audit-toolchain`, `scripts/check-image-metrics.sh`, and
 `scripts/check-entrypoint-trace.sh`). It runs
