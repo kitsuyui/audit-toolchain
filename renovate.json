@@ -115,6 +115,40 @@
       "matchStrings": ["ARG GOVULNCHECK_VERSION=(?<currentValue>.+)"],
       "depNameTemplate": "golang.org/x/vuln",
       "datasourceTemplate": "go"
+    },
+    {
+      "customType": "regex",
+      "fileMatch": ["^Dockerfile$"],
+      "matchStrings": [
+        "ARG RUST_VERSION=(?<version>\\d+\\.\\d+\\.\\d+)\\nARG RUST_DIGEST=(?<currentDigest>sha256:[a-f0-9]{64})"
+      ],
+      "depNameTemplate": "rust",
+      "packageNameTemplate": "rust",
+      "datasourceTemplate": "docker",
+      "currentValueTemplate": "{{{version}}}-slim-bookworm",
+      "versioningTemplate": "docker",
+      "autoReplaceStringTemplate": "ARG RUST_VERSION={{{replace '-slim-bookworm$' '' newValue}}}\nARG RUST_DIGEST={{{newDigest}}}"
+    },
+    {
+      "customType": "regex",
+      "fileMatch": ["^Dockerfile$"],
+      "matchStrings": [
+        "ARG GO_VERSION=(?<version>\\d+\\.\\d+\\.\\d+)\\nARG GO_DIGEST=(?<currentDigest>sha256:[a-f0-9]{64})"
+      ],
+      "depNameTemplate": "golang",
+      "packageNameTemplate": "golang",
+      "datasourceTemplate": "docker",
+      "currentValueTemplate": "{{{version}}}-bookworm",
+      "versioningTemplate": "docker",
+      "autoReplaceStringTemplate": "ARG GO_VERSION={{{replace '-bookworm$' '' newValue}}}\nARG GO_DIGEST={{{newDigest}}}"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Rust and Go version-digest pairs are updated by the custom managers above.",
+      "matchManagers": ["dockerfile"],
+      "matchPackageNames": ["rust", "golang"],
+      "enabled": false
     }
   ]
 }
