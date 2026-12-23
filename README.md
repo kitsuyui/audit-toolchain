@@ -307,6 +307,13 @@ checks.
 in under a second and catches common shell scripting errors before they reach
 CI.
 
+The command in the table is the check itself. `lefthook.yml` runs it after
+unsetting every `GIT_*` environment variable inherited from the Git hook, so
+that nested or sibling repositories are not affected (see
+[githooks](https://git-scm.com/docs/githooks)). When running the check by hand
+outside a hook, no such cleanup is needed. `lefthook.yml` is the source of
+truth for the exact hook definition.
+
 The full `docker build` is intentionally left to CI: it requires the Docker
 daemon, pulls multi-GB base images, and compiles Rust packages from source —
 not suitable for a local pre-commit hook. The hooks add fast static checks that
