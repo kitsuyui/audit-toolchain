@@ -5,6 +5,10 @@ There are no Git tags or GitHub Releases at this time.
 
 ## Unreleased
 
+- `scripts/check-image-metrics.sh` now compares the `--list-tools` name and
+  category columns against `scripts/expected-tools.tsv` instead of only
+  counting lines. The `AUDIT_TOOLCHAIN_EXPECTED_TOOL_COUNT` environment
+  variable is replaced by `AUDIT_TOOLCHAIN_EXPECTED_TOOLS_FILE`.
 - Renamed three `--list-tools` inventory entries so the name column
   matches the runnable command instead of the package identifier:
   `cargo-audit` -> `cargo audit`, `cargo-deny` -> `cargo deny`,

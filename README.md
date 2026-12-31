@@ -118,8 +118,12 @@ The `Test docker build` workflow runs
 [`scripts/check-image-metrics.sh`](scripts/check-image-metrics.sh)
 against `audit-toolchain:ci` after the image is built. The check fails
 when `docker image inspect ... --format '{{.Size}}'` reports an image
-size above `2500000000` bytes or when `--list-tools` reports anything
-other than `26` installed tools. The image-size baseline follows the CI
+size above `2500000000` bytes or when the name and category columns of
+`--list-tools` differ from the checked-in inventory in
+[`scripts/expected-tools.tsv`](scripts/expected-tools.tsv) (currently 26
+tools). Versions are not compared. A swapped, renamed, or recategorized
+tool therefore fails the gate even when the count is unchanged. The
+image-size baseline follows the CI
 runner's Docker measurement rather than Docker Desktop's compressed
 display size.
 
@@ -132,8 +136,9 @@ docker build \
 scripts/check-image-metrics.sh audit-toolchain:ci
 ```
 
-When a legitimate tool addition, removal, or layer change alters either
-metric, update the script baseline in the same change so the growth is
+When a legitimate tool addition, removal, rename, or layer change alters
+either metric, update the size baseline in the script or
+`scripts/expected-tools.tsv` in the same change so the difference is
 intentional and visible in review.
 
 ## Determinism

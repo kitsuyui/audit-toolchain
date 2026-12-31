@@ -1,0 +1,26 @@
+cargo audit	rust
+cargo deny	rust
+lychee	markdown
+ruff	python
+mypy	python
+vulture	python
+pip-audit	python
+tsc	js
+biome	js
+knip	js
+madge	js
+markdownlint-cli2	markdown
+staticcheck	go
+govulncheck	go
+uv	language-runtime
+bun	language-runtime
+rustup-toolchain	language-runtime
+go	language-runtime
+shellcheck	shell
+shfmt	shell
+ripgrep	universal
+fd	universal
+tree	universal
+jq	universal
+git	universal
+curl	universal

@@ -33,9 +33,9 @@ Every tool must be pinned by version in the `Dockerfile`. Use the corresponding 
 
 No `@latest`, no unpinned package names.
 
-### Updating the tool count baseline
+### Updating the tool inventory baseline
 
-When a tool is added or removed, update the count in `scripts/check-image-metrics.sh` in the same PR. The CI gate enforces the exact count.
+When a tool is added, removed, renamed, or recategorized, update `scripts/expected-tools.tsv` (`name<TAB>category`, matching the Dockerfile's `tools.tsv` entries) in the same PR. The CI gate enforces an exact match of the `--list-tools` name and category columns, not just the count.
 
 ### Removing, renaming, or recategorizing a tool
 
@@ -52,8 +52,8 @@ compatibility-affecting change, not just a count update, and must:
 2. **Record it in `CHANGELOG.md`** under a new entry describing what
    changed and, for a removal, what (if anything) replaces the tool's
    coverage.
-3. **Update `scripts/check-image-metrics.sh`** if the count changes, as
-   above — this is necessary but not sufficient on its own.
+3. **Update `scripts/expected-tools.tsv`**, as above — this is
+   necessary but not sufficient on its own.
 
 A rename should be treated as "old name removed, new name added" for
 the purposes of this policy: automation matching on the old tool name
